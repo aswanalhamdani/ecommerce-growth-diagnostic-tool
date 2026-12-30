@@ -1,0 +1,19 @@
+{
+  "sessions": 8000,
+  "carts": 560,
+  "checkouts": 240,
+  "orders": 120,
+  "mobileSessions": 5600,
+  "mobileOrders": 60,
+  "basket": 54,
+  "fee": 6,
+  "product": 24,
+  "postage": 8,
+  "handling": 2,
+  "processing": 2,
+  "ads": 1200,
+  "customers": 60,
+  "fixed": 1000,
+  "target": 144,
+  "newFee": 0
+}

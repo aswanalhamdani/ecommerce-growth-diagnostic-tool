@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Ecommerce Growth Diagnostic Tool · Aswan Alhamdani</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        15px/1.48 system-ui,
+        sans-serif;
+      color: #102e35;
+      background: #f4f5f0;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      color: white;
+      background: #082a32;
+    }
+    header > div,
+    main {
+      max-width: 1270px;
+      margin: auto;
+      padding: 26px 32px;
+    }
+    header > div,
+    .flex,
+    .actions,
+    .stat,
+    .step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header > div {
+      padding-block: 15px;
+    }
+    header b {
+      letter-spacing: -0.02em;
+      font-size: 17px;
+    }
+    header b i {
+      color: #96edc4;
+      font-style: normal;
+      font-size: 22px;
+      margin-right: 8px;
+    }
+    header small {
+      color: #b3d6d3;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(27px, 3.1vw, 39px);
+      line-height: 1.16;
+      letter-spacing: -0.045em;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    p {
+      margin-top: 6px;
+      color: #516568;
+    }
+    small,
+    .eyebrow {
+      font:
+        600 12px/1.5 ui-monospace,
+        monospace;
+      letter-spacing: 0.045em;
+    }
+    .eyebrow {
+      color: #167563;
+      margin-bottom: 6px;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c9d4d0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      min-height: 42px;
+    }
+    button,
+    summary,
+    label.file {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    button:hover {
+      background: #dcf4e9;
+    }
+    .green {
+      background: #08675b;
+      color: #fff;
+      border-color: transparent;
+    }
+    .green:hover {
+      background: #00483e;
+    }
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #219b85;
+      outline-offset: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+      gap: 21px;
+      align-items: start;
+      margin-top: 24px;
+    }
+    section,
+    aside,
+    .hero {
+      border-radius: 16px;
+      border: 1px solid #dce3de;
+      background: white;
+      min-width: 0;
+    }
+    aside {
+      padding: 20px;
+    }
+    details {
+      border-top: 1px solid #e1e6e3;
+      margin-top: 15px;
+      padding-top: 14px;
+    }
+    summary {
+      font-size: 15px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 9px;
+      font-size: 14px;
+    }
+    input {
+      width: 108px;
+      text-align: right;
+      padding: 7px;
+      font-size: 16px;
+    }
+    input[aria-invalid="true"] {
+      border-color: #b42b20;
+    }
+    aside p,
+    section p,
+    footer {
+      font-size: 14px;
+    }
+    .scenario {
+      background: #e4f6ee;
+      padding: 16px;
+      margin: -6px;
+      border-radius: 11px;
+    }
+    .actions {
+      justify-content: flex-start;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .actions button {
+      font-size: 13px;
+      padding: 7px 10px;
+    }
+    .hero {
+      background: #0b343c;
+      color: #fff;
+      padding: 25px;
+      border: 0;
+    }
+    .hero small {
+      color: #9cdecf;
+    }
+    .hero h2 {
+      font-size: clamp(26px, 3vw, 39px);
+      line-height: 1.16;
+      margin: 10px 0;
+      letter-spacing: -0.04em;
+    }
+    .hero p {
+      color: #d5e8e5;
+    }
+    .hero .money {
+      color: #ffbd8a;
+    }
+    .hero .up {
+      color: #96edc4;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid #396067;
+      margin-top: 21px;
+      padding-top: 16px;
+    }
+    .stats b {
+      display: block;
+      font-size: clamp(19px, 2vw, 27px);
+      letter-spacing: -0.025em;
+    }
+    .stats span {
+      font-size: 13px;
+      color: #d5e8e5;
+    }
+    .stats div,
+    .hero,
+    td {
+      overflow-wrap: anywhere;
+    }
+    section {
+      padding: 21px;
+      margin-top: 16px;
+    }
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat,
+    .step {
+      border-bottom: 1px solid #e6ebe8;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .stat strong {
+      margin-left: auto;
+    }
+    .stat:last-child {
+      border: 0;
+    }
+    .track {
+      height: 9px;
+      background: #edf1ee;
+      border-radius: 4px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      background: #128270;
+    }
+    .step {
+      border: 0;
+      padding-bottom: 0;
+    }
+    .step span {
+      color: #526265;
+      font-size: 13px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 8px 3px;
+      border-top: 1px solid #e0e7e1;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    th {
+      color: #4f6565;
+    }
+    tbody tr:last-child {
+      font-weight: 750;
+      color: #096657;
+      background: #eaf7ef;
+    }
+    ol {
+      padding-left: 21px;
+      margin-bottom: 0;
+    }
+    li {
+      padding: 3px;
+    }
+    li::marker {
+      color: #057263;
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 22px;
+      color: #516568;
+    }
+    #error {
+      background: #fff0e2;
+      color: #852e16;
+      padding: 18px;
+      border-radius: 10px;
+    }
+    #results {
+      min-width: 0;
+    }
+    .hint {
+      color: #146754;
+      font-weight: 600;
+    }
+    .mobile {
+      display: none;
+    }
+    @media (max-width: 980px) {
+      .two {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .grid {
+        grid-template-columns: 296px minmax(0, 1fr);
+      }
+      main,
+      header > div {
+        padding-inline: 16px;
+      }
+    }
+    @media (max-width: 760px) {
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .grid > * {
+        width: 100%;
+      }
+      aside {
+        padding: 15px;
+      }
+      .mobile {
+        display: block;
+      }
+      .hero,
+      section {
+        padding: 16px;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stats small {
+        font-size: 11px;
+      }
+      .stats div {
+        min-width: 0;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      table {
+        table-layout: fixed;
+        font-size: 13px;
+      }
+      th:first-child {
+        width: 40%;
+      }
+      .flex {
+        align-items: flex-start;
+      }
+      header small {
+        font-size: 11px;
+      }
+      .grid {
+        margin-top: 16px;
+      }
+      .actions button {
+        flex: 1;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      .actions button {
+        white-space: nowrap;
+      }
+      input {
+        width: 96px;
+      }
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      .grid {
+        display: block;
+      }
+      button,
+      aside,
+      header {
+        display: none;
+      }
+      .hero,
+      .hero * {
+        background: white !important;
+        color: black !important;
+      }
+      section,
+      .hero {
+        break-inside: avoid;
+      }
+      .two {
+        display: block;
+      }
+    }
+    button:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+    #results {
+      scroll-margin-top: 10px;
+    }
+    .stat strong,
+    .step span,
+    td,
+    th,
+    .hero b,
+    #error {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    table {
+      table-layout: fixed;
+    }
+    th:first-child {
+      width: 39%;
+    }
+    input {
+      max-width: 100%;
+    }
+    #jump {
+      margin-top: 10px;
+      width: 100%;
+    }
+    @media (max-width: 500px) {
+      .hero .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats div:last-child {
+        grid-column: 1/-1;
+      }
+    }
+    @media print {
+      #results {
+        width: 100%;
+      }
+      body {
+        background: #fff;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <b
+        ><i
+          ><svg
+            aria-hidden="true"
+            width="24"
+            height="18"
+            viewBox="0 0 24 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M1 16L9 8L13 12L22 2M14 2H22V10" /></svg
+        ></i>
+        Ecommerce Growth Series</b
+      ><small>01 &nbsp; / &nbsp; ASWAN ALHAMDANI</small>
+    </div>
+  </header>
+  <main>
+    <div class="flex">
+      <div>
+        <h1>Ecommerce Growth Diagnostic Tool</h1>
+        <p id="status">Coffee shop demo · One month · USD</p>
+      </div>
+      <div class="flex">
+        <button id="reset">Reset demo</button
+        ><button id="save" class="green">Export report</button>
+      </div>
+    </div>
+    <div class="grid">
+      <aside>
+        <div class="scenario">
+          <div class="eyebrow">WHAT IF?</div>
+          <h2>Try a shipping offer</h2>
+          <div id="offer"></div>
+          <div class="actions">
+            <button id="free">Free shipping</button
+            ><button id="same">Keep current fee</button>
+          </div>
+          <p>
+            Try an order estimate. Traffic, ad spend and overhead stay the same.
+          </p>
+        </div>
+        <button class="mobile" id="jump">See results ↓</button>
+        <form id="inputs" onsubmit="return false;"></form>
+        <details>
+          <summary>How to use your numbers</summary>
+          <p>
+            Use one month and one closed funnel. Count sessions that reached
+            each step in order. Count one purchase per completed session.
+            Exclude tax. Use consistent average costs after discounts and
+            allowances for returns.
+          </p>
+          <p>
+            Use mobile and desktop as your two groups, or include tablets with
+            desktop. For paid buyers, count first-time customers attributed to
+            ads that month. Enter zeros for both mobile counts to skip the
+            device split. Keep real ad spend in the model even when buyer counts
+            are unavailable. Use 0 for unknown paid buyers.
+          </p>
+          <p>
+            Keep a copy using Export report. Reload to reset. The export
+            contains private cost data.
+          </p>
+        </details>
+      </aside>
+      <div id="results" tabindex="-1">
+        <div role="alert" id="error" hidden></div>
+        <div id="report"></div>
+      </div>
+    </div>
+    <footer>
+      Built by Aswan Alhamdani · Local calculations only · No tracking or store
+      connection. This model assumes a constant basket and per-order costs. It
+      excludes taxes, changes in returns, repeat purchases and unentered
+      expenses.
+    </footer>
+  </main>
+  <script>
+    /*app*/
+  </script>
+</html>
