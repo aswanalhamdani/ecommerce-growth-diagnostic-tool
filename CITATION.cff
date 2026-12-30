@@ -8,3 +8,6 @@ authors:
     orcid: "https://orcid.org/0009-0004-0637-9135"
 repository-code: "https://github.com/aswanalhamdani/ecommerce-growth-diagnostic-tool"
 license-url: "https://github.com/aswanalhamdani/ecommerce-growth-diagnostic-tool/blob/main/LICENSE"
+version: "1.1.1"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25810254"

@@ -2,6 +2,8 @@
 
 Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/) · [ORCID iD](https://orcid.org/0009-0004-0637-9135)
 
+[![DOI 10.5281/zenodo.25810254](https://zenodo.org/badge/DOI/10.5281/zenodo.25810254.svg)](https://doi.org/10.5281/zenodo.25810254)
+
 **Ecommerce Growth Series by Aswan Alhamdani · Issue 01**
 
 What happens if you cover shipping for every buyer and get 24 more orders? Change the fee and order count to compare what you collect, what you spend, and what you keep. The tool also checks funnel drop-off, device conversion, ad efficiency and break-even volume.
