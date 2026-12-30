@@ -1,5 +1,7 @@
 # Ecommerce Growth Diagnostic Tool
 
+Original project by Aswan Alhamdani — [AswanAlhamdani.com](https://aswanalhamdani.com/)
+
 **Ecommerce Growth Series by Aswan Alhamdani · Issue 01**
 
 What happens if you cover shipping for every buyer and get 24 more orders? Change the fee and order count to compare what you collect, what you spend, and what you keep. The tool also checks funnel drop-off, device conversion, ad efficiency and break-even volume.
@@ -59,4 +61,4 @@ Edit model.js for calculations, ui.js and layout.html for presentation, or coffe
 
 ## License
 
-[MIT License](LICENSE) · Copyright (c) 2026 Aswan Alhamdani
+Original code and documentation are covered by the [Aswan Alhamdani Visible Attribution License 1.0](LICENSE). Keep the linked credit visible in modified and hosted versions. Versions through 1.1.0 retain their [MIT terms](LICENSE-MIT-previous.txt).

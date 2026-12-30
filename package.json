@@ -1,9 +1,9 @@
 {
   "name": "ecommerce-growth-diagnostic-tool",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.13"
   },
